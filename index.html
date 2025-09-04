@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Number Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f4f4f9;
+    }
+    h1 {
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+      width: 60px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎲 Guess the Number (1–10)</h1>
+  <p>I picked a secret number between 1 and 10. Can you guess it?</p>
+  
+  <input type="number" id="guess" min="1" max="10" />
+  <button onclick="checkGuess()">Submit</button>
+  
+  <p id="message"></p>
+  
+  <script>
+    // Pick a secret number (fixed at 7, like assignment)
+    const secretNumber = 7;  
+    
+    function checkGuess() {
+      const guess = parseInt(document.getElementById("guess").value);
+      const message = document.getElementById("message");
+      
+      if (isNaN(guess)) {
+        message.textContent = "❌ Please enter a number!";
+      } else if (guess === secretNumber) {
+        message.textContent = "🎉 Congratulations! You guessed it!";
+      } else {
+        message.textContent = "Try again!";
+      }
+    }
+  </script>
+</body>
+</html>
